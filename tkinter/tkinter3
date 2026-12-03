@@ -1,80 +1,101 @@
 
 import tkinter as tk
-
+import random
+import math
 fenetre = tk.Tk()
 fenetre.title("Déplacer une balle")
 
 class Balle:
-    def __init__(self, x, y, vx, vy, rayon):
+    def __init__(self, x, y, vx, vy, rayon, color):
         self.x = x
         self.y = y
         self.vx = vx
         self.vy = vy
         self.rayon = rayon
+        self.balle  = canevas.create_oval( self.x -  self.rayon,  self.y -  self.rayon,  self.x + self.rayon,  self.y +  self.rayon, fill=color )
         
-    def animer(self):
-        #identifiant = fenetre.after(10, animer)
+        
+    def mettre_a_jour(self):
+        global Balles, largeur, hauteur
         # ---------- Balle 1 ----------
-        x += vx
-        y += vy
-        if x <= rayon or x >= largeur - rayon:
-            vx1 = -vx1
-        if y <= rayon or y >= hauteur - rayon:
-            vy = -vy
-        canevas.coords(
-        balle1,
-        1 - rayon, y - rayon,
-        1 + rayon, y + rayon
-        )
+        self.x += self.vx
+        self.y += self.vy
+        if self.x <= self.rayon or self.x >= largeur - self.rayon:
+            self.vx = -self.vx
+        if self.y <= self.rayon or self.y >= hauteur - self.rayon:
+            self.vy = -self.vy
+        
+        canevas.coords(self.balle,self.x - self.rayon, self.y - self.rayon,self.x + self.rayon, self.y + self.rayon)
+        self.collision()
+        
+    def collision(self):
+        for bal in range(len(Balles)):
+            if Balles[bal] is not self:
+                dist = math.sqrt((self.x - Balles[bal].x)**2 + (self.y - Balles[bal].y)**2)
+                if dist <= Balles[bal].rayon + self.rayon:
+                    tempx =self.vx
+                    tempy =self.vy
+                    self.vx = Balles[bal].vx
+                    self.vy = Balles[bal].vy
+                    Balles[bal].vx = tempx
+                    Balles[bal].vy = tempy
+                    
+        
+class Raquette:
+    def __init__(self,x, y, largeur,hauteur, vx, vy):
+        self.hauteur = hauteur
+        self.largeur = largeur
+        self.x = x
+        self.y = y
+        self.vx = vx
+        self.vy = vy
+        self.raqu = canevas.create_rectangle(x, y, x + largeur,y + hauteur, fill="blue", outline="black")
         
         
-    
-
 
 
 largeur = 600
 hauteur = 400
-rayon = 20
-x1 = 60
-y1 = 60
-vx1 = 3
-vy1 = 2
+identifiant = None
 
-x2 = 200
-y2 = 100
-vx2 = 2
-vy2 = 3
 
-def deplacer():
-    canevas.move(balle, 3, 0) # Déplace la balle de 3 pixels vers la droite sur le canevas
-    fenetre.after(30, deplacer) # Délai de 30ms avant l’appel de la fonction deplacer
+ # Délai de 30ms avant l’appel de la fonction deplacer
 
-def arreter():
-    fenetre.after_cancel(identifiant)
+def animer():
+    global Balles, identifiant
+    for ball in Balles:
+        ball.mettre_a_jour()
+    identifiant = fenetre.after(25, animer)
+
 
 def augmenter():
-    global vx, vy
-    if vx > 0:
-        vx += 1
-    else:
-        vx -= 1
-    if vy > 0:
-        vy += 1
-    else:
-        vy -= 1
+    global Balles
+    for ball in Balles:
+        if ball.vx > 0:
+            ball.vx += 1
+        else:
+            ball.vx -= 1
+        if ball.vy > 0:
+            ball.vy += 1
+        else:
+            ball.vy -= 1
 
 def diminuer():
-    global vx, vy
-    if vx > 0:
-        vx -= 1
-    else:
-        vx += 1
-    if vy > 0:
-        vy -= 1
-    else:
-        vy += 1
+    global Balles
+    for ball in Balles:
+        if ball.vx > 0:
+            ball.vx -= 1
+        else:
+            ball.vx += 1
+        if ball.vy > 0:
+            ball.vy -= 1
+        else:
+            ball.vy += 1
     
-    
+def arreter():
+    global Balles, identifiant
+    print(identifiant)
+    fenetre.after_cancel(identifiant)
 
 
 canevas = tk.Canvas(
@@ -83,9 +104,40 @@ width=600,
 height=400,
 bg="white")
 canevas.pack()
-balle1 = canevas.create_oval( x1 - rayon, y1 - rayon, x1 + rayon, y1 + rayon, fill="blue" )
-balle2 = canevas.create_oval( x2 - rayon, y2 - rayon, x2 + rayon, y2 + rayon, fill="red" )
 
+Balles = []
+list_color = ["blue", "green", "yellow", "purple", "red"]
+for i in range(1):
+    x = random.randint(10, 300)
+    y = random.randint(10, 300)
+    rayon = random.randint(25, 30)
+    vx = random.randint(-4, 4)
+    vy = random.randint(-4, 4)
+    
+    color = random.randint(0, len(list_color))
+    
+    ball = Balle(x, y,vx ,vy , rayon, list_color[color - 1])
+    Balles.append(ball)
+raquette = Raquette(10, 50, 6, 25, 2, 2)
+def touche(event):
+    global raquette
+    if event.keysym == "Up":
+        raquette.y -= raquette.vy
+    if event.keysym == "Down":
+        raquette.y += raquette.vy
+    canevas.coords(raquette.raqu,raquette.x,raquette.y,raquette.x + raquette.largeur,
+                   raquette.y + raquette.hauteur)
+
+def relacher(event):
+    if event.keysym == "Up":
+        print("Flèche du haut relâchée !")
+    
+    canevas.coords(raquette.raqu,raquette.x,raquette.y,raquette.x + raquette.largeur,
+                   raquette.y + raquette.hauteur)
+
+fenetre.bind("<KeyRelease>", relacher)
+fenetre.bind("<KeyPress>", touche)
+    
 bouton = tk.Button(
 fenetre,
 text="Déplacer",
@@ -107,6 +159,8 @@ fenetre,
 text="diminuer",
 command=diminuer
 )
+
+
 #fenetre.after(100, animer)
 bouton.pack()
 bouton3.pack()

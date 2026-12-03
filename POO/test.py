@@ -54,13 +54,15 @@ class Client:
             list.append(str(compt))
         return f"{self.nom} {self.prenom} {list}"
 
+
+
 client = Client("Dupont","Paul",[compt2,compt1])
 while True:
 	print(client)
 	choix_compt = int(input("compt"))
 	for compt in range(len(client.comptes)):
 		if (choix_compt - 1) == compt:
-			choix_action = int(input("choix: consulter(1) ajouter(2) retirez(3) virement(4)"))
+			choix_action = int(input("choix: consulter(1) ajouter(2) retirez(3) virement(4) quitter(5)"))
 			if choix_action == 1:
 				client.afficher()
 			else:
@@ -74,4 +76,4 @@ while True:
 				for compt_dest in range(len(client.comptes)):
 					if (choix_compt2 - 1) == compt_dest:
 						client.comptes[compt].virement((client.comptes[compt_dest]), montant)
-
+            
