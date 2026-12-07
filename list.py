@@ -60,7 +60,7 @@ def estListeVide(L):
     
 def insererEnTete(L, x):
     """Ajouter un élément x en tête de la liste L"""
-    L.append(x)
+    L.inssert(0, x)
     return L
 
 def supprimerTete(L):
@@ -74,12 +74,106 @@ def supprimerTete(L):
     
 def longueur(L):
     return len(L)
+
     
 
-lst = [1, 3, 5, 5]
-lst = insererEnTete(lst, 2)
-print(lst)
-lst = supprimerTete(lst)
-print(lst)
 
-print(longueur(lst))
+
+
+class Maillon:
+    def __init__(self, valeur, suivant = None):
+        self.valeur = valeur
+        self.suivant = suivant
+    
+    def getValeur(self):
+        return self.valeur
+    
+    def getSuivante(self):
+        return self.suivant 
+
+class ListeChainee:
+    def __init__(self, tete = None):
+        self.tete = tete
+    
+    def estVide(self):
+        return self.tete == None
+
+    def insererEnTete(self, x):
+        if self.tete == None:
+            self.tete = Maillon(x, None)
+        else:
+            self.tete = Maillon(x, self.tete)
+    
+    def supprimerTete(self):
+        if self.tete != None:
+            self.tete = self.tete.suivant
+    
+    def longueur(self):
+        actuel = self.tete
+        nb = 0
+        while actuel != None:
+            nb += 1
+            actuel = actuel.suivant
+        print(nb)
+    
+    def afficher(self):
+        liste = []
+        actuel = self.tete
+        while actuel != None:
+            liste.append(actuel.valeur)
+            actuel = actuel.suivant
+        print(liste)
+    
+    def inserer(self, indice, x):
+        actuel = self.tete
+        i = 1
+        if actuel == None or indice == 0:
+            self.insererEnTete(x)
+        else:
+            while indice != i and actuel.suivant != None:
+                i += 1
+                actuel = actuel.suivant
+            maillon =  Maillon(x, actuel.suivant)
+            actuel.suivant = maillon
+            
+    def supprimer(self,indice):
+        actuel = self.tete
+        while indice != 1 and actuel != None:
+                actuel = actuel.suivant
+                indice -= 1
+        actuel.suivant = actuel.suivant.suivant
+            
+        
+        
+ # 2 pointe vers m3
+# m4 = Maillon(14, None)
+# m3 = Maillon(3, m4) # dernier maillon donc queue vide
+# m2 = Maillon(23, m3) # 2 pointe vers m3
+# m1 = Maillon(51, m2) # 1 pointe vers m2
+# # parcours manuel, nous implémenterons ces méthodes dans la question 12
+# print(m1.getValeur()) # affiche la valeur de m1
+# print(m1.getSuivante().getValeur()) # affiche la valeur de m2
+# print(m1.getSuivante().getSuivante().getValeur()) # affiche la valeur de
+# print(m1.getSuivante().getSuivante().getSuivante().getValeur()) # affiche la valeur de
+# # on crée manuellement les maillons de la liste 1 -> 2 -> 3
+# # parcours manuel, nous implémenterons ces méthodes dans la question 12
+
+chaine = ListeChainee()
+chaine.estVide()
+chaine.insererEnTete(3)
+chaine.estVide()
+chaine.insererEnTete(5)
+chaine.insererEnTete(8)
+chaine.afficher()
+chaine.longueur()
+
+chaine.supprimerTete()
+
+chaine.afficher()
+chaine.longueur()
+
+chaine.inserer(1, 20)
+chaine.afficher()
+
+#chaine.supprimer(1)
+chaine.afficher()
