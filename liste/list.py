@@ -81,12 +81,16 @@ def longueur(L):
 
 
 class Maillon:
-    def __init__(self, valeur, suivant = None):
+    def __init__(self, valeur,prec, suivant = None):
         self.valeur = valeur
         self.suivant = suivant
+        self.prec = prec
     
     def getValeur(self):
         return self.valeur
+
+    def getPrec(self):
+            return self.prec 
     
     def getSuivante(self):
         return self.suivant 
@@ -177,3 +181,4 @@ chaine.afficher()
 
 #chaine.supprimer(1)
 chaine.afficher()
+
