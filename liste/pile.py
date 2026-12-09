@@ -68,18 +68,19 @@ def npi(s):
 class Navigateur:
     def __init__(self, ):
         pile = Pile([])
+        page_actuelle = ""
 
     def visiter(self, url):
         self.pile.empiler(url)
+        self.page_actuelle = self.pile.lireSommet()
 
     def retour(self):
         self.pile.depiler()
-        sommet = self.pile.lireSommet()
-        print(sommet)
+        self.page_actuelle = self.pile.lireSommet()
+        print(self.page_actuelle)
 
     def afficher_page_actuelle(self):
-        sommet = self.pile.lireSommet()
-        print(sommet)
+        print(self.page_actuelle)
     
 
 
