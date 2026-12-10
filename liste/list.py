@@ -81,7 +81,7 @@ def longueur(L):
 
 
 class Maillon:
-    def __init__(self, valeur,prec, suivant = None):
+    def __init__(self, valeur, suivant = None,prec = None):
         self.valeur = valeur
         self.suivant = suivant
         self.prec = prec
@@ -94,10 +94,14 @@ class Maillon:
     
     def getSuivante(self):
         return self.suivant 
+    
+    def getprec(self):
+        return self.suivant 
 
 class ListeChainee:
-    def __init__(self, tete = None):
+    def __init__(self, tete = None, queu = None):
         self.tete = tete
+        self.queu = queu
     
     def estVide(self):
         return self.tete == None
@@ -105,12 +109,32 @@ class ListeChainee:
     def insererEnTete(self, x):
         if self.tete == None:
             self.tete = Maillon(x, None)
+            self.queu = self.tete
         else:
+            ancien = self.tete
             self.tete = Maillon(x, self.tete)
+            ancien.prec = self.tete
+            
+            
+    
+    def inssertqueu(self, x):
+        actuel = self.tete
+        while actuel.suivant != None:
+            actuel = actuel.suivant
+        actuel.suivant = Maillon(x, None)
+        
+    
+    def supprqueu(self):
+        actuel = self.tete
+        while actuel.suivant != None:
+            actuel = actuel.suivant
+        actuel = None
     
     def supprimerTete(self):
-        if self.tete != None:
-            self.tete = self.tete.suivant
+            if self.tete != None:
+                self.tete = self.tete.suivant
+                self.tete.prec = None
+            
     
     def longueur(self):
         actuel = self.tete
@@ -137,10 +161,16 @@ class ListeChainee:
             while indice != i and actuel.suivant != None:
                 i += 1
                 actuel = actuel.suivant
-            maillon =  Maillon(x, actuel.suivant)
+            maillon =  Maillon(x, actuel.suivant, actuel)
+            if actuel.suivant != None:
+                actuel.suivant.prec = maillon
+            else:
+                self.queu = maillon
             actuel.suivant = maillon
+    
+    
             
-    def supprimer(self,indice):
+    def supprimerind(self,indice):
         actuel = self.tete
         while indice != 1 and actuel != None:
                 actuel = actuel.suivant
@@ -182,3 +212,6 @@ chaine.afficher()
 #chaine.supprimer(1)
 chaine.afficher()
 
+chaine.inssertqueu(1)
+
+chaine.afficher()
