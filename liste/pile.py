@@ -12,11 +12,12 @@ class Pile:
         return len(self.valeur) == 0
 
     def lireSommet(self):
-        return self.valeur[0]
+        if len(self.valeur) > 0:
+            return self.valeur[len(self.valeur) - 1]
 
     def depiler(self):
         if len(self.valeur) > 0:
-            self.valeur.pop(0)
+            self.valeur.pop(len(self.valeur) - 1)
         else:
             print("error empty list !!!")
 
@@ -66,9 +67,9 @@ def npi(s):
 # print(pile)
 
 class Navigateur:
-    def __init__(self, ):
-        pile = Pile([])
-        page_actuelle = ""
+    def __init__(self):
+        self.pile = Pile([])
+        self.page_actuelle = ""
 
     def visiter(self, url):
         self.pile.empiler(url)
